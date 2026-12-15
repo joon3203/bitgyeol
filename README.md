@@ -8,6 +8,8 @@
 
 **[5분 실험 참여하기](https://joon3203.github.io/bitgyeol/try.html)** · 그림이 정말 도움이 되는지 비교하고 있습니다. 답은 자동으로 전송되지 않습니다.
 
+**[달 강의](https://joon3203.github.io/bitgyeol/moon.html)** · 확실하지 않은 것을 달의 크기로 읽는 여섯 강의. 초안입니다.
+
 **[빛결의 하늘](https://joon3203.github.io/bitgyeol/sky.html)** · 달, 구름, 별자리, 무지개. 과학, 법, 수학, 언어의 물음을 그리기 위한 설계 초안입니다.
 
 ## 읽는 규칙은 하나

@@ -6,3 +6,4 @@ def make(shell,name,*js):(out/name).write_text((h/shell).read_text('utf-8').repl
 make('shell.html','index.html' if out!=h else 'bitgyeol.html','bit.js','grow.js','lecture.js','draw.js')
 make('try_shell.html','try.html','items.js','draw.js')
 make('sky_shell.html','sky.html','bit.js','sky.js')
+make('moon_shell.html','moon.html','moon.js')

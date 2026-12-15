@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>달 강의</title>
+<meta name="claude:search" content="확실하지 않은 것을 달의 크기로 읽는 여섯 강의. 점 백 개에서 맞지 않는 경우를 지우면 달이 차고 기운다. 증거, 처음 크기, 다른 까닭, 원인을 저녁 하늘 빛깔의 화면에서 눌러 가며 배운다.">
+<meta property="og:title" content="달 강의"><meta property="og:description" content="모름에도 크기가 있다. 점을 지우면 달이 찬다."><meta property="og:image" content="https://joon3203.github.io/bitgyeol/og.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;background:#17505c;color:#fff6df;font:18px/1.7 'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:18px max(16px,3vw) 40px}header{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}h1{font:700 36px/1.2 'Gowun Batang','Nanum Myeongjo',serif;margin:0}header p{margin:0}a{color:#ffe27a}
+button{font:inherit;font-size:17px;min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid #fff6df;background:transparent;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}button:disabled{opacity:.4;cursor:default}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 3px;scrollbar-width:thin}#tabs button{flex:none;font-size:16px;border-color:#4a8590}#tabs [aria-current=true],#nx{background:#ffe27a;color:#173a44;border-color:#ffe27a}
+#d{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}#b{background:#0f3d4c;border-radius:22px;overflow:hidden}svg{display:block;width:100%;height:auto;max-height:66vh}svg text{font:19px 'Gowun Dodum','Noto Sans KR',sans-serif;fill:#fff6df}
+#r{display:flex;flex-direction:column;gap:14px}#c{margin:0;font-size:20px}#q{display:flex;flex-wrap:wrap;gap:10px}#q p{flex-basis:100%;margin:2px 0}#q .ok{background:#ffe27a;color:#173a44;border-color:#ffe27a}#q .no{text-decoration:line-through;opacity:.6}#n{display:flex;gap:10px;align-items:center;margin-top:auto}#nx{flex:1}.f{font-size:15px;color:#cfe3df;margin:18px 0 0;max-width:46em}
+.dot{transition:opacity .5s}@media(max-width:780px){#d{grid-template-columns:minmax(0,1fr)}#c{font-size:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main><header><h1>달 강의</h1><p>모름에도 크기가 있다 · <a href="./">빛결 강의</a> · <a href="sky.html">하늘</a></p></header><nav id="tabs" aria-label="강의 고르기"></nav>
+<div id="d"><div id="b"><svg id="s" viewBox="0 0 640 400" role="img"></svg></div><div id="r"><p id="c" aria-live="polite"></p><div id="q"></div><div id="n"><button id="pv">이전</button><span id="k"></span><button id="nx">다음</button></div></div></div>
+<p class="f">강의의 숫자는 모두 설명을 위해 지어낸 것입니다. 빛결 강의의 1~5강을 먼저 보면 좋습니다. 아직 설계 초안이며, 사람이 더 잘 배우는지는 재지 않았습니다.</p></main><script>
+/*CORE*/
+{
+const $=q=>document.querySelector(q);let l=0,i=0,a=null;try{const m=JSON.parse(localStorage.getItem('bg-moon')||'[]');if(MOON[m[0]]){l=m[0];i=Math.min(m[1]|0,MOON[l].steps.length-1)}}catch{}
+const moon=(x,y,r,p)=>{if(p===1)return Array.from({length:12},(_,i)=>{const t=i*Math.PI/6,c=Math.cos(t),d=Math.sin(t);return `<path d="M${x+c*(r+8)} ${y+d*(r+8)}L${x+c*(r+19)} ${y+d*(r+19)}" stroke="#ffe27a" stroke-width="5" stroke-linecap="round"/>`}).join('')+`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe27a" stroke="#fff6df" stroke-width="4"/>`;const k=r*(1-2*p);return `<circle cx="${x}" cy="${y}" r="${r}" fill="#0a2c37" stroke="#fff6df" stroke-width="2"/><path d="M${x} ${y-r}A${r} ${r} 0 0 1 ${x} ${y+r}A${Math.abs(k)} ${r} 0 0 ${k>0?0:1} ${x} ${y-r}z" fill="#fff0c4"/>`};
+/* 손으로 쓰는 모양: 동그라미와 경계선뿐 */
+const hand=(x,y,r,p)=>{const k=r*(1-2*p);return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff6df" stroke-width="5"/><path d="M${x} ${y+r}A${Math.abs(k)} ${r} 0 0 ${k>0?0:1} ${x} ${y-r}" fill="none" stroke="#fff6df" stroke-width="5"/>`};
+function board(w,see,write){const s=$('#s');if(!w){s.innerHTML='<text x="320" y="190" text-anchor="middle" style="font-size:28px">경보가 울렸다.</text><text x="320" y="234" text-anchor="middle" style="font-size:28px">불의 달은 얼마나 찰까?</text>';s.setAttribute('aria-label','');return}
+ const W=WORLDS[w],m=moonOf(w,see),N=W.g.reduce((x,g)=>x+g[0],0),cols=N>100?40:10,cell=380/cols,r=cell*.34,h=[];let n=0;
+ if(write){s.innerHTML=hand(230,190,92,m.p)+`<text x="370" y="180" style="font-size:40px">${W.h}</text><text x="370" y="230" style="font-size:30px">${m.b} 가운데 ${m.a}</text>`}
+ else{const y0=N>100?(400-25*cell)/2:10;for(const[c,k,e]of W.g){const on=fits(e,see);for(let j=0;j<c;j++,n++){const x=14+(n%cols+.5)*cell,y=y0+((n/cols|0)+.5)*cell;h.push(`<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(on?r:r*.3).toFixed(1)}" ${k?'fill="#ffe27a"':`fill="${on?'none':'#fff6df'}" stroke="#fff6df" stroke-width="${on?(N>100?1.2:2.4):0}"`} opacity="${on?1:.28}"/>`)}}
+ s.innerHTML=h.join('')+moon(520,160,68,m.p)+`<text x="520" y="62" text-anchor="middle" style="font-size:24px">${W.h}</text><text x="520" y="276" text-anchor="middle" style="font-size:22px">${m.b.toLocaleString()}${W.unit} 가운데 ${m.a}${W.unit}</text><g transform="translate(424 326)"><circle cx="8" cy="-6" r="8" fill="#ffe27a"/><text x="26" y="0">${W.h}</text><circle cx="8" cy="30" r="7" fill="none" stroke="#fff6df" stroke-width="2.4"/><text x="26" y="36">${W.h} 아님</text><circle cx="${W.h==='비'||W.h==='불'?116:130}" cy="12" r="3" fill="#fff6df" opacity=".5"/><text x="${W.h==='비'||W.h==='불'?130:144}" y="18">지움</text></g>`}
+ s.setAttribute('aria-label',`${W.h}의 달, ${m.b} 가운데 ${m.a}`)}
+function show(){const L=MOON[l],t=L.steps[i],q=t.q,d=a!==null;[...$('#tabs').children].forEach((b,j)=>b.setAttribute('aria-current',j===l));board(d&&q.w||t.w,d&&q.next?q.next:t.see,t.write);$('#c').textContent=t.c+(t.n?` (${t.n})`:'');$('#k').textContent=`${i+1} / ${L.steps.length}`;$('#pv').disabled=!l&&!i;
+ $('#nx').textContent=i<L.steps.length-1?'다음':l<MOON.length-1?`${l+2}강으로`:'처음부터';$('#q').innerHTML=q?q.k.map((x,j)=>`<button data-j="${j}" class="${!d?'':j===q.a?'ok':j===a?'no':''}">${x}</button>`).join('')+(d?`<p>${a===q.a?'맞습니다. ':''}${q.y}</p>`:''):'';try{localStorage.setItem('bg-moon',JSON.stringify([l,i]))}catch{}}
+const go=(x,y)=>{l=x;i=y;a=null;show();$('#tabs').children[l].scrollIntoView({block:'nearest',inline:'nearest'})};
+$('#tabs').innerHTML=MOON.map((x,j)=>`<button data-j="${j}">${j+1}강 ${x.t}</button>`).join('');$('#tabs').onclick=e=>{const b=e.target.closest('button');b&&go(+b.dataset.j,0)};
+$('#nx').onclick=()=>i<MOON[l].steps.length-1?go(l,i+1):go((l+1)%MOON.length,0);$('#pv').onclick=()=>i?go(l,i-1):l&&go(l-1,MOON[l-1].steps.length-1);$('#q').onclick=e=>{const b=e.target.closest('button');if(b&&a===null){a=+b.dataset.j;show()}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#nx').click();if(e.key==='ArrowLeft')$('#pv').click()});show();
+}
+</script></body></html>
