@@ -6,6 +6,8 @@
 
 **[강의 열기](https://joon3203.github.io/bitgyeol/)** · 설치도 가입도 없습니다. 아홉 강의와 직접 그려 보는 판이 있습니다.
 
+**[5분 실험 참여하기](https://joon3203.github.io/bitgyeol/try.html)** · 그림이 정말 도움이 되는지 비교하고 있습니다. 답은 자동으로 전송되지 않습니다.
+
 ## 읽는 규칙은 하나
 
 위가 모두 밝으면 아래 하나는 밝다. 그래서 **마지막 남은 자리가 떠맡습니다.**
@@ -25,6 +27,6 @@
 
 ## 고치기
 
-`src/lecture.js`가 강의 내용입니다. 고친 뒤 `node src/verify_lecture.js`로 답을 검산하고 `python3 src/build.py`로 `index.html`을 만듭니다.
+`src/lecture.js`가 강의 내용입니다. 고친 뒤 `node src/verify_lecture.js`로 답을 검산하고 `python3 src/build.py`로 `index.html`과 `try.html`을 만듭니다. 실험 문항은 `src/items.js`이고 `node src/items.js`로 검산합니다.
 
 만든 사람: joon3203 · 설계와 구현에 Claude를 사용했습니다.
