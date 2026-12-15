@@ -8,7 +8,7 @@ with sync_playwright() as p:
         pg.screenshot(path=out/f'try_{g}_0.png',full_page=True);pg.click('.m')
         for q in pg.evaluate('PRE.map(q=>q.a)'):pg.click(f'[data-v="{q}"]')
         for i in range(4):
-            assert (pg.locator('svg').count()==1)==(g=='B');pg.screenshot(path=out/f'try_{g}_c{i}.png',full_page=True);pg.click('.m')
+            assert (pg.locator('.c svg').count()==1)==(g=='B');pg.screenshot(path=out/f'try_{g}_c{i}.png',full_page=True);pg.click('.m')
         A=pg.evaluate('POST.map(q=>q.a)');A[1]=1
         for i,q in enumerate(A):
             if i==0:pg.screenshot(path=out/f'try_{g}_q.png',full_page=True)
